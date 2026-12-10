@@ -111,6 +111,11 @@ export const en: any = {
     noFavorites: "You don't have any favorite events yet.",
     myFavoritesTitle: "My Favorites",
     errorLoadFavorites: "Error loading favorites: ",
+    favoriteSignIn: "Sign in to add to favorites",
+    favoriteAdd: "Add to favorites",
+    favoriteRemove: "Remove from favorites",
+    msgAddFavSuccess: "Added to favorites",
+    msgAddFavFail: "Failed to add to favorites",
     msgRemoveFavSuccess: "Removed from favorites",
     msgRemoveFavFail: "Failed to remove from favorites",
 

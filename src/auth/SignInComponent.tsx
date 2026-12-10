@@ -1,15 +1,15 @@
-import React, { useContext } from "react";
+import React from "react";
 import { Button, TextField, Link, Box, Typography, Alert } from "@mui/material";
 import Grid from '@mui/material/Grid2';
-import { AuthContext } from "./AuthContext";
-import { useNavigate } from "react-router-dom";
+import { Link as RouterLink, useLocation } from "react-router-dom";
 import config from "../config";
 import { useLanguage } from "../LanguageContext";
+import { useCompleteLogin } from "./useCompleteLogin";
 
 function SignInComponent() {
   const { t } = useLanguage();
-  const navigate = useNavigate();
-  const { login } = useContext(AuthContext);
+  const { state } = useLocation();
+  const completeLogin = useCompleteLogin();
   const [error, setError] = React.useState<string | null>(null);
 
   const handleSubmit = (event: React.SyntheticEvent<HTMLFormElement>) => {
@@ -38,11 +38,7 @@ function SignInComponent() {
         }
         return response.text();
       })
-      .then(() => {
-        console.log("User logged in, setting login to true");
-        login();
-        navigate("/");
-      })
+      .then(completeLogin)
       .catch((errorStatus) => {
         
         if (errorStatus === 401) {
@@ -107,7 +103,7 @@ function SignInComponent() {
             </Link>
           </Grid>
           <Grid>
-            <Link href="/sign-up" variant="body2">
+            <Link component={RouterLink} to="/sign-up" state={state} replace={Boolean(state)} variant="body2">
               {t('authNoAccountLink')}
             </Link>
           </Grid>

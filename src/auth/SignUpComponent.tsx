@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { Link as RouterLink, useLocation, useNavigate } from "react-router-dom";
 import React, { useState } from "react";
 import { Button, TextField, Box, Typography, Alert, Link, FormControlLabel, Checkbox } from "@mui/material";
 import Grid from "@mui/material/Grid2";
@@ -7,6 +7,7 @@ import { useLanguage } from "../LanguageContext";
 
 function SignUpComponent() {
   const navigate = useNavigate();
+  const { state } = useLocation();
   const { t, language } = useLanguage();
   const [error, setError] = useState<string | null>(null);
   const [accepted, setAccepted] = React.useState(false);
@@ -48,7 +49,7 @@ function SignUpComponent() {
         return response.text();
       })
       .then(() => {
-        navigate("/sign-in");
+        navigate("/sign-in", { state, replace: Boolean(state) });
       })
       .catch((err) => {
         console.error("Register failed:", err);
@@ -120,7 +121,7 @@ function SignUpComponent() {
         </Button>
         <Grid container justifyContent="flex-end">
           <Grid>
-            <Link href="/sign-in" variant="body2">
+            <Link component={RouterLink} to="/sign-in" state={state} replace={Boolean(state)} variant="body2">
             {t("authHasAccountLink")}
             </Link>
           </Grid>
