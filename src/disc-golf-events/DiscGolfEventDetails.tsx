@@ -9,6 +9,8 @@ import { useLanguage } from '../LanguageContext';
 import { AuthContext } from '../auth/AuthContext';
 import EventReminderEditor from './EventReminderEditor';
 import { SnackbarState } from "./SnackbarState";
+import FavoriteButton from "./FavoriteButton";
+import { useEventFavorites } from "./useEventFavorites";
 
 const DiscGolfEventDetails = () => {
     const { id } = useParams<{ id: string }>();
@@ -23,6 +25,7 @@ const DiscGolfEventDetails = () => {
     const [error, setError] = useState<string>('');
     const { t } = useLanguage();
     const { isAdmin } = useContext(AuthContext);
+    const favoriteButtonProps = useEventFavorites(setSnackbar);
 
     const fetchEventDetails = async () => {
         if (!id) return;
@@ -114,10 +117,11 @@ const DiscGolfEventDetails = () => {
 
                     <Paper elevation={3} sx={{ p: 4 }}>
 
-                        <Box sx={{ borderLeft: '5px solid #3f6dcf', pl: 2, mb: 4 }}>
+                        <Box sx={{ borderLeft: '5px solid #3f6dcf', pl: 2, mb: 4, display: 'flex', alignItems: 'center', gap: 1 }}>
                             <Typography variant="h4" component="h1">
                                 {event.tournamentTitle}
                             </Typography>
+                            <FavoriteButton {...favoriteButtonProps(String(event.id))} />
                         </Box>
 
                         <Box sx={{ pl: { md: 1 } }}>
