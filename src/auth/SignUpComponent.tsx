@@ -4,6 +4,7 @@ import { Button, TextField, Box, Typography, Alert, Link, FormControlLabel, Chec
 import Grid from "@mui/material/Grid2";
 import config from "../config";
 import { useLanguage } from "../LanguageContext";
+import GoogleSignInButton from "./GoogleSignInButton";
 
 function SignUpComponent() {
   const navigate = useNavigate();
@@ -126,6 +127,7 @@ function SignUpComponent() {
             </Link>
           </Grid>
         </Grid>
+        <GoogleSignInButton onError={setError} buttonText="signup_with" />
       </Box>
     </Box>
   );
