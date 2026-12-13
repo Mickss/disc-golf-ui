@@ -105,6 +105,10 @@ export const en: any = {
     authNoAccountLink: "Don't have an account? Sign Up",
     authSignUpFail: "Registration failed: ",
     authHasAccountLink: "Already have an account? Sign in",
+    authOrDivider: "or",
+    authGoogleError: "Google sign-in failed. Please try again.",
+    authGoogleUnavailable: "Could not load Google Sign-In. Please check your content blocker.",
+    authGooglePolicyPrefix: "By continuing with Google, you accept the",
 
     // My Favorites
     loginRequiredFavorites: "You must be logged in to view your favorite events.",
