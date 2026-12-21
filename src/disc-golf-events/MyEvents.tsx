@@ -7,7 +7,6 @@ import Button from "@mui/material/Button";
 import Box from "@mui/material/Box";
 import ReusableTable from "../components/ReusableTable";
 import { useLoading } from "../spinner/LoadingProvider";
-import config from "../config";
 import { DiscGolfEvent } from "./DiscGolfEvent";
 import { TableColumn } from "./TableColumn";
 import { RegistrationStatus as RegistrationStatusComponent } from "../components/RegistrationStatus";
@@ -15,6 +14,7 @@ import { getRegistrationStatus, RegistrationStatus as StatusEnum } from "./Regis
 import { EventLinks } from "../components/EventLinks";
 import { formatDate } from "../utils/dateUtils";
 import { useLanguage } from "../LanguageContext";
+import { EventService } from "../services/EventService";
 
 const MyEvents = () => {
   const { t } = useLanguage();
@@ -28,12 +28,7 @@ const MyEvents = () => {
   const fetchEvents = useCallback(async () => {
     try {
       setLoading(true);
-      const response = await fetch(`${config.discGolfServiceUrl}/events/my-events`, {
-        credentials: 'include'
-      });
-      if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-      const data = await response.json();
-      setMyEvents(data);
+      setMyEvents(await EventService.getFavoriteEvents());
       setError(null);
     } catch (error: any) {
       setError(error.message);
@@ -48,11 +43,7 @@ const MyEvents = () => {
 
   const handleRemoveFavorite = async (eventId: string) => {
     try {
-      const response = await fetch(`${config.discGolfServiceUrl}/events/${eventId}/favorite`, {
-        method: 'DELETE',
-        credentials: 'include'
-      });
-      if (!response.ok) throw new Error('Failed to remove from favorites');
+      await EventService.setFavorite(eventId, false);
       setMyEvents(prev => prev.filter(e => String(e.id) !== String(eventId)));
       setSnackbar({ open: true, message: t('msgRemoveFavSuccess'), severity: "success" });
     } catch (error) {

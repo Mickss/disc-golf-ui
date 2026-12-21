@@ -2,6 +2,13 @@
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+## Following tournaments before signing in
+
+The tournament list and details show a grey star to signed-out visitors. Click
+it to sign in or create an account. After sign-in, the tournament is added to
+favorites and the app returns to the original page with a filled star and a
+confirmation. An already-followed tournament stays followed.
+
 ## Available Scripts
 
 In the project directory, you can run:
