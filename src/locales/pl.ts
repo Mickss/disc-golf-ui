@@ -105,6 +105,10 @@ export const pl: any = {
     authNoAccountLink: "Nie masz konta? Zarejestruj się",
     authSignUpFail: "Rejestracja nie powiodła się: ",
     authHasAccountLink: "Masz już konto? Zaloguj się",
+    authOrDivider: "lub",
+    authGoogleError: "Logowanie przez Google nie powiodło się. Spróbuj ponownie.",
+    authGoogleUnavailable: "Nie udało się załadować logowania Google. Sprawdź blokery skryptów.",
+    authGooglePolicyPrefix: "Kontynuując z Google, akceptujesz",
 
     // Moje Ulubione
     loginRequiredFavorites: "Musisz być zalogowany, aby zobaczyć swoje ulubione wydarzenia.",

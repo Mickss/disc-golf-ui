@@ -4,6 +4,7 @@ import Grid from '@mui/material/Grid2';
 import { Link as RouterLink, useLocation } from "react-router-dom";
 import config from "../config";
 import { useLanguage } from "../LanguageContext";
+import GoogleSignInButton from "./GoogleSignInButton";
 import { useCompleteLogin } from "./useCompleteLogin";
 
 function SignInComponent() {
@@ -108,6 +109,7 @@ function SignInComponent() {
             </Link>
           </Grid>
         </Grid>
+        <GoogleSignInButton onError={setError} buttonText="signin_with" />
       </Box>
     </Box>
   );
